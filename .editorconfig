@@ -1,0 +1,8 @@
+# Line endings, final newlines and trailing whitespace are left unset on purpose:
+# existing files are mixed, and normalizing them would create noisy diffs.
+root = true
+
+[*]
+charset = utf-8
+indent_style = space
+indent_size = 2
