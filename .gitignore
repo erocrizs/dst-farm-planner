@@ -103,3 +103,7 @@ dist
 # TernJS port file
 .tern-port
 .vs
+
+# Claude Code: agent worktrees and local settings
+.claude/worktrees/
+.claude/settings.local.json
