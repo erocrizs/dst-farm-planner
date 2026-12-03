@@ -4,7 +4,8 @@
   "private": true,
   "scripts": {
     "serve": "vue-cli-service serve",
-    "build": "vue-cli-service build"
+    "build": "vue-cli-service build",
+    "test": "vitest run"
   },
   "dependencies": {
     "core-js": "^3.6.5",
@@ -13,6 +14,7 @@
   "devDependencies": {
     "@vue/cli-plugin-babel": "~4.5.0",
     "@vue/cli-service": "~4.5.0",
+    "vitest": "4.1.12",
     "vue-template-compiler": "^2.6.11"
   }
 }
