@@ -1,0 +1,59 @@
+name: CI
+
+# Lint, test and build the app in farm-planner/. Needs no secrets.
+
+on:
+  pull_request:
+    branches: [ai, main]
+  push:
+    branches: [ai, main]
+
+permissions:
+  contents: read
+
+# A newer run for the same pull request or branch cancels the older one.
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ci:
+    name: Lint, test, build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: farm-planner
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: farm-planner/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Test
+        run: npm test
+
+      - name: Build
+        run: npm run build
+        env:
+          # webpack 4 needs the legacy OpenSSL provider on Node 17 and later.
+          NODE_OPTIONS: --openssl-legacy-provider
+
+      # Runs only once the review helper scripts (P1-4) are in the tree.
+      - name: Test repository scripts
+        if: hashFiles('scripts/review-threads-core.test.mjs') != ''
+        working-directory: .
+        run: node --test scripts/review-threads-core.test.mjs
