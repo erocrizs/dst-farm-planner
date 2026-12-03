@@ -1,19 +1,5 @@
-# farm-planner-cli3
+# farm-planner
 
-## Project setup
-```
-npm install
-```
+The Vue app. Setup steps and the command table are in the [root README](../README.md); a plain `npm install` does not currently work.
 
-### Compiles and hot-reloads for development
-```
-npm run serve
-```
-
-### Compiles and minifies for production
-```
-npm run build
-```
-
-### Customize configuration
-See [Configuration Reference](https://cli.vuejs.org/config/).
+See the [Vue CLI configuration reference](https://cli.vuejs.org/config/) for `vue.config.js`.
