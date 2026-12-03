@@ -11,3 +11,4 @@ One short record per confirmed decision, so future agents know what was decided,
 | [0005](0005-yield-columns-and-feed-filter.md) | Yield stored as one column per crop; feed filters on season and per-crop minimums | Accepted |
 | [0006](0006-pr-review-private-repo.md) | PR review auth: subscription token, repository made private | Accepted (owner action pending) |
 | [0007](0007-minimal-change-policy.md) | Minimal-change policy: no refactors or library upgrades | Accepted |
+| [0008](0008-test-runner-vitest.md) | Test runner: Vitest, standalone | Accepted (pending owner review) |

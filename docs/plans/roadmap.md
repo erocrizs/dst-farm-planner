@@ -30,7 +30,7 @@ Goal: agents can write, test and get automated review on PRs, set up like the ow
 
 - **P1-1 Docs foundation.** `CLAUDE.md`, `docs/`, ADRs 0001 to 0007, this roadmap. *Done in the planning session; needs review and merge.*
 - **P1-2 Lint config.** ESLint for Vue 2 plus plain JS, tuned to the existing style. Do **not** mass-reformat existing code; no Prettier run over the whole codebase ([0007](../decisions/0007-minimal-change-policy.md)). Add `.editorconfig`.
-- **P1-3 Test runner.** Pick one that needs no change to the build and can test pure modules in `src/library/`. Open: Vitest (runs standalone on plain JS modules, verify it works with the repo's Node version and the webpack alias file) or the Vue CLI unit-jest plugin. Add one trivial test to prove the pipeline. Record the choice as a decision record.
+- **P1-3 Test runner.** Pick one that needs no change to the build and can test pure modules in `src/library/`. Add one trivial test to prove the pipeline. Choice: standalone Vitest ([0008](../decisions/0008-test-runner-vitest.md), pending owner review).
 - **P1-4 PR review workflows.** Add `REVIEW.md`, `.github/workflows/claude-review.yml` (one review when a PR is opened or marked ready) and `claude.yml` (`@claude` on demand), plus the review helper scripts from Puzura (`scripts/review-threads*.mjs`, `scripts/post-review-summary.mjs`). Pin action versions by SHA as Puzura does. Review rules to include (adapt Puzura's `REVIEW.md`):
   - Row Level Security policy or database function changes are Important and need a test.
   - No `v-html` or raw HTML on user text.
@@ -88,7 +88,6 @@ Goal: farms are saved per user, have names, descriptions, privacy and their own 
 
 ## Open items (not decided)
 
-- Test runner choice (P1-3).
 - Exact name and description length limits (proposals in the product spec).
 - Whether to add a custom domain, and when.
 - Whether to add email sign-in or account linking after launch.
